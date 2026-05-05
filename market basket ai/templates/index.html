@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Market Basket Analysis</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Menu</h2>
+
+    <form method="POST" action="/analyze">
+        <input type="text" name="items" placeholder="milk,bread,butter">
+        <button type="submit">Analyze Items</button>
+    </form>
+
+    <form method="POST" action="/analyze" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <button type="submit">Upload CSV & Analyze</button>
+    </form>
+</div>
+
+<div class="content">
+    <h1>AI Market Basket Analysis Dashboard</h1>
+    <p>Analyze customer purchase patterns and get actionable business insights</p>
+
+    {% if result %}
+    <div class="card">
+        {{ result|safe }}
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
+
+
+
